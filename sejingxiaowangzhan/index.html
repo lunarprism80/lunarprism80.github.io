@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色睛小网站_色睛小网站精选_色睛小网站导航</title>
+<meta name="description" content="色睛小网站是专注优质站点收录与导航的色睛小网站平台，提供色彩视觉灵感、站点分类精选与便捷入口，帮助用户快速找到心仪的小网站资源。">
+<meta name="keywords" content="色睛小网站,色睛小网站精选,色睛小网站导航">
+<style>
+:root{
+--brand:#2f6df6;
+--brand-dark:#1b4bc4;
+--accent:#f0663f;
+--accent-soft:#fff1eb;
+--ink:#1c2432;
+--ink-soft:#4b5668;
+--line:#e2e8f4;
+--bg:#f5f8ff;
+--card:#ffffff;
+--ok:#17a673;
+--radius:16px;
+--shadow:0 10px 30px rgba(31,64,140,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;
+-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{color:var(--accent)}
+ul{list-style:none}
+.container{width:min(1180px,92vw);margin:0 auto}
+section{padding:clamp(48px,7vw,88px) 0}
+h1,h2,h3{line-height:1.3;letter-spacing:.5px}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:clamp(18px,2.2vw,21px);margin-bottom:10px}
+p{color:var(--ink-soft)}
+.section-head{max-width:760px;margin-bottom:36px}
+.section-head .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:#e8f0ff;padding:4px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:1px}
+
+/* 顶部导航 */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);letter-spacing:1px}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;box-shadow:0 4px 12px rgba(47,109,246,.35)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:15px;font-weight:600;color:var(--ink-soft);padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.nav-links a:hover,.nav-links a:focus{border-color:var(--brand);color:var(--brand)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.search-wrap{position:relative}
+.search-wrap input{
+width:200px;padding:9px 14px 9px 34px;border:1px solid var(--line);border-radius:999px;
+font-size:14px;color:var(--ink);background:#f8faff;outline:none;transition:.25s;
+}
+.search-wrap input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(47,109,246,.12);width:230px}
+.search-wrap .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#93a1bb;font-size:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:40px;cursor:pointer;color:var(--ink);font-size:20px;line-height:1}
+.menu-btn:focus{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 首屏 */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#eef4ff 0%,#f8fbff 55%,#fff5f1 100%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:18px}
+.hero h1 span{background:linear-gradient(120deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(15px,1.7vw,18px);color:var(--ink-soft);margin-bottom:26px;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.22s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,109,246,.28)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+.hero-stats strong{display:block;font-size:24px;color:var(--brand-dark)}
+.hero-stats small{color:var(--ink-soft);font-size:13px}
+.hero-art{position:relative}
+.hero-art img{border-radius:24px;box-shadow:var(--shadow);width:100%;object-fit:cover;aspect-ratio:4/3}
+.hero-badge{position:absolute;left:-14px;bottom:22px;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.hero-badge .dot-ok{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(23,166,115,.15)}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.chip{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,109,246,.25)}
+.filter-count{margin-left:auto;font-size:13px;color:#8b97ad}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cfdcf7}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card-body .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:6px}
+.card-body p{font-size:14px;margin:8px 0 16px}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.mini{font-size:13px;color:#8b97ad}
+.like-btn,.fav-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.fav-btn.on{background:#e8f0ff;border-color:var(--brand);color:var(--brand)}
+.no-result{display:none;padding:40px;text-align:center;color:#8b97ad;background:#fff;border-radius:var(--radius);border:1px dashed var(--line)}
+
+/* 特色 */
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.feature{background:#fff;border-radius:var(--radius);padding:28px 24px;border:1px solid var(--line);transition:.25s}
+.feature:hover{border-color:#cfdcf7;box-shadow:var(--shadow);transform:translateY(-4px)}
+.feature .num{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:2px;margin-bottom:10px}
+.feature p{font-size:14px}
+
+/* 文章 */
+.article-list{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.article{border-radius:var(--radius);background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.article:hover{box-shadow:var(--shadow)}
+.article img{aspect-ratio:16/8;object-fit:cover;width:100%}
+.article .a-body{padding:24px}
+.article p{font-size:14.5px}
+.article .meta{font-size:12.5px;color:#8b97ad;margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.side-list{display:flex;flex-direction:column;gap:16px}
+.side-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;transition:.2s}
+.side-item:hover{transform:translateX(4px);border-color:#cfdcf7}
+.side-item .idx{font-size:20px;font-weight:800;color:#c6d4f2;line-height:1}
+.side-item h3{font-size:15.5px;margin-bottom:4px}
+.side-item p{font-size:13px}
+
+/* 数据/评价 */
+.quote-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;position:relative}
+.quote::before{content:"“";position:absolute;top:8px;right:20px;font-size:48px;color:#e2e8f4;font-family:Georgia,serif}
+.quote p{font-size:14.5px;margin-bottom:16px}
+.quote .who{font-size:13.5px;font-weight:700;color:var(--brand-dark)}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 22px;font-size:15.5px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-q .sign{font-size:20px;color:var(--brand);transition:.3s;flex:none}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 22px}
+.faq-a p{font-size:14.5px;padding-bottom:18px}
+.faq-item.open .faq-a{max-height:280px}
+
+/* 订阅/投稿 */
+.cta{background:linear-gradient(135deg,#2f6df6,#1b4bc4 60%,#f0663f 140%);border-radius:24px;color:#fff;padding:clamp(32px,5vw,58px);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.86)}
+.cta-form{display:flex;flex-direction:column;gap:12px}
+.cta-form input{padding:13px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font-size:15px;outline:none}
+.cta-form input::placeholder{color:rgba(255,255,255,.75)}
+.cta-form input:focus{background:rgba(255,255,255,.24);border-color:#fff}
+.cta-form button{padding:13px 18px;border-radius:12px;border:none;background:#fff;color:var(--brand-dark);font-weight:800;font-size:15px;cursor:pointer;transition:.2s}
+.cta-form button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+
+/* 页脚 */
+footer{background:#141d2e;color:#b9c4d8;padding:56px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+footer h3{color:#fff;font-size:16px;margin-bottom:14px}
+footer p{color:#8b9ab5;font-size:13.5px}
+footer li{margin-bottom:9px;font-size:14px}
+footer a{color:#b9c4d8}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid #26324a;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#7c8aa5}
+
+/* 回到顶部 & Toast */
+.to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:18px;cursor:pointer;box-shadow:0 8px 22px rgba(47,109,246,.4);opacity:0;pointer-events:none;transition:.3s;z-index:70}
+.to-top.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#141d2e;color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:90;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:1024px){
+.hero-grid{grid-template-columns:1fr;gap:36px}
+.hero-art{order:-1}
+.card-grid{grid-template-columns:repeat(2,1fr)}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+.article-list{grid-template-columns:1fr}
+.quote-wrap{grid-template-columns:1fr}
+.cta{grid-template-columns:1fr}
+.foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+.nav-links{
+position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;
+gap:0;padding:10px 0;border-bottom:1px solid var(--line);display:none;box-shadow:0 12px 24px rgba(28,36,50,.08)
+}
+.nav-links.open{display:flex}
+.nav-links a{width:100%;padding:12px 6vw;border-bottom:none}
+.menu-btn{display:block}
+.search-wrap input{width:130px}
+.search-wrap input:focus{width:160px}
+.card-grid{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:1fr}
+.hero-stats{gap:22px}
+.foot-grid{grid-template-columns:1fr}
+.toast{font-size:13px;padding:10px 16px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+<div class="container nav-inner">
+<a class="logo" href="#top" aria-label="色睛小网站首页"><span class="dot" aria-hidden="true"></span>色睛小网站</a>
+<nav class="nav-links" id="navLinks" aria-label="主导航">
+<a href="#top">首页</a>
+<a href="#picks">站点精选</a>
+<a href="#features">平台特色</a>
+<a href="#insight">视觉洞察</a>
+<a href="#voices">用户体验</a>
+<a href="#faq">常见疑问</a>
+</nav>
+<div class="nav-right">
+<div class="search-wrap">
+<span class="ico" aria-hidden="true">🔍</span>
+<label for="siteSearch" style="position:absolute;left:-9999px">搜索站点</label>
+<input id="siteSearch" type="search" placeholder="搜索站点或标签" autocomplete="off">
+</div>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+</div>
+</div>
+</header>
+
+<main id="top">
+
+<!-- 首屏 -->
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<h1>色睛小网站：用一抹<span>好色</span>，打开精致的网络角落</h1>
+<p class="lead">色睛小网站专注收录与整理有设计感、有内容温度的小网站。我们从色彩、版式与阅读体验出发，为每一次浏览准备恰到好处的入口，让寻找好站点这件事变得简单而愉快。</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#picks">浏览站点精选 →</a>
+<button class="btn btn-ghost" id="shareBtn" type="button">分享本站</button>
+</div>
+<div class="hero-stats">
+<div><strong>1,280+</strong><small>收录小网站</small></div>
+<div><strong>36</strong><small>视觉主题分类</small></div>
+<div><strong>99.2%</strong><small>入口可用率</small></div>
+</div>
+</div>
+<div class="hero-art">
+<img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=900&q=80" alt="色睛小网站精选页面展示的色彩与版式设计示例" loading="eager">
+<div class="hero-badge"><span class="dot-ok" aria-hidden="true"></span>今日新增 12 个站点</div>
+</div>
+</div>
+</section>
+
+<!-- 站点精选 -->
+<section id="picks">
+<div class="container">
+<div class="section-head">
+<span class="tag">站点精选</span>
+<h2>色睛小网站精选：按视觉气质挑选的站点集</h2>
+<p>每一期精选都由色睛小网站编辑人工浏览、核对入口与内容更新频率，再按色彩倾向与使用场景归类。你可以用标签快速筛选，也可以直接在右上角搜索站点名称。</p>
+</div>
+
+<div class="filter-bar" id="filterBar" role="tablist" aria-label="站点标签筛选">
+<button class="chip active" data-tag="all" role="tab" aria-selected="true">全部</button>
+<button class="chip" data-tag="配色" role="tab" aria-selected="false">配色灵感</button>
+<button class="chip" data-tag="阅读" role="tab" aria-selected="false">阅读写作</button>
+<button class="chip" data-tag="工具" role="tab" aria-selected="false">轻量工具</button>
+<button class="chip" data-tag="影像" role="tab" aria-selected="false">影像素材</button>
+<span class="filter-count" id="filterCount">共 6 个站点</span>
+</div>
+
+<div class="card-grid" id="cardGrid">
+<article class="card" data-tag="配色" data-name="色谱手记">
+<img src="https://images.unsplash.com/photo-1502691876148-a84978e59af8?auto=format&fit=crop&w=700&q=80" alt="色谱手记站点的渐变配色方案展示" loading="lazy">
+<div class="card-body">
+<div class="k">配色灵感</div>
+<h3>色谱手记</h3>
+<p>用一屏渐变讲清一套配色逻辑，适合做海报和网页底色的取色参考。</p>
+<div class="card-foot">
+<span class="mini">编辑评分 9.2</span>
+<button class="like-btn" type="button" data-like="1">♡ <span>128</span></button>
+</div>
+</div>
+</article>
+
+<article class="card" data-tag="阅读" data-name="余光书房">
+<img src="https://images.unsplash.com/photo-1517341720267-4a8c4b3a2b4b?auto=format&fit=crop&w=700&q=80" alt="余光书房站点阅读界面与暖色排版样式" loading="lazy">
+<div class="card-body">
+<div class="k">阅读写作</div>
+<h3>余光书房</h3>
+<p>专注短文与读书笔记的安静站点，留白讲究，长文阅读不累眼。</p>
+<div class="card-foot">
+<span class="mini">编辑评分 8.9</span>
+<button class="like-btn" type="button" data-like="1">♡ <span>96</span></button>
+</div>
+</div>
+</article>
+
+<article class="card" data-tag="工具" data-name="一秒调色">
+<img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=700&q=80" alt="一秒调色工具站点的色板编辑界面" loading="lazy">
+<div class="card-body">
+<div class="k">轻量工具</div>
+<h3>一秒调色</h3>
+<p>输入一个主色即可生成对比色与辅助色，导出 CSS 变量非常省事。</p>
+<div class="card-foot">
+<span class="mini">编辑评分 9.0</span>
+<button class="like-btn" type="button" data-like="1">♡ <span>173</span></button>
+</div>
+</div>
+</article>
+
+<article class="card" data-tag="影像" data-name="慢帧图库">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="慢帧图库站点的自然风景影像素材" loading="lazy">
+<div class="card-body">
+<div class="k">影像素材</div>
+<h3>慢帧图库</h3>
+<p>低饱和度自然影像合集，适合做网站首屏背景与文章配图。</p>
+<div class="card-foot">
+<span class="mini">编辑评分 8.7</span>
+<button class="like-btn" type="button" data-like="1">♡ <span>142</span></button>
+</div>
+</div>
+</article>
+
+<article class="card" data-tag="配色" data-name="旧城色卡">
+<img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=700&q=80" alt="旧城色卡站点从城市街景提取的色卡" loading="lazy">
+<div class="card-body">
+<div class="k">配色灵感</div>
+<h3>旧城色卡</h3>
+<p>从街景与建筑里提取真实色卡，色睛小网站编辑部常用来找品牌主色。</p>
+<div class="card-foot">
+<span class="mini">编辑评分 8.8</span>
+<button class="like-btn" type="button" data-like="1">♡ <span>88</span></button>
+</div>
+</div>
+</article>
+
+<article class="card" data-tag="工具" data-name="字体试衣间">
+<img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=700&q=80" alt="字体试衣间站点的字体搭配预览界面" loading="lazy">
+<div class="card-body">
+<div class="k">轻量工具</div>
+<h3>字体试衣间</h3>
+<p>把标题与正文丢进去即看搭配效果，中文小站点也能做出层次感。</p>
+<div class="card-foot">
+<span class="mini">编辑评分 8.6</span>
+<button class="like-btn" type="button" data-like="1">♡ <span>67</span></button>
+</div>
+</div>
+</article>
+</div>
+
+<div class="no-result" id="noResult">没有找到匹配的站点，换个关键词试试，例如「配色」或「工具」。</div>
+</div>
+</section>
+
+<!-- 平台特色 -->
+<section id="features" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="container">
+<div class="section-head">
+<span class="tag">平台特色</span>
+<h2>色睛小网站为什么值得收藏</h2>
+<p>我们不做大而全的网址堆砌，而是围绕「视觉舒适」与「内容可用」两个标准持续维护，让色睛小网站成为一个能反复打开的小站点索引。</p>
+</div>
+<div class="feature-grid">
+<div class="feature">
+<div class="num">01</div>
+<h3>人工浏览筛选</h3>
+<p>每个站点在收录前都会实际打开，检查版面完整度、加载速度与内容更新情况，避免失效入口。</p>
+</div>
+<div class="feature">
+<div class="num">02</div>
+<h3>色彩主题归类</h3>
+<p>色睛小网站以主色调和视觉气质归类，找品牌主色、背景色或氛围参考时可一次看全同类站点。</p>
+</div>
+<div class="feature">
+<div class="num">03</div>
+<h3>轻量无打扰</h3>
+<p>页面保持极简结构，没有弹窗拦截，也不用注册即可浏览全部精选内容与标签。</p>
+</div>
+<div class="feature">
+<div class="num">04</div>
+<h3>持续更新机制</h3>
+<p>每周固定巡检入口状态，每月补充新收录站点，已下线资源会被标记并移出精选列表。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 视觉洞察 -->
+<section id="insight">
+<div class="container">
+<div class="section-head">
+<span class="tag">视觉洞察</span>
+<h2>色睛小网站的视觉观察笔记</h2>
+<p>整理站点过程中，我们把反复出现的色彩与排版经验记录下来，形成可以直接参考的小结论。</p>
+</div>
+<div class="article-list">
+<article class="article">
+<img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80" alt="色睛小网站视觉观察笔记中的网页色彩搭配示意图" loading="lazy">
+<div class="a-body">
+<h3>小站点如何用两种颜色建立记忆点</h3>
+<p>在色睛小网站收录的一千多个站点里，真正让人一眼记住的往往只用了两种主色：一个负责结构，一个负责强调。结构色承担导航、标题和分隔线，强调色只留给按钮和关键数字。两者比例保持在 8:2 左右时，页面既稳定又有呼吸感。</p>
+<p>我们对比了配色类站点的实际用法发现，把强调色的饱和度降低 10% 左右，阅读舒适度会更稳定；而结构色如果偏冷，配合暖白背景能显著减少长时间浏览的疲劳。</p>
+<div class="meta"><span>2026-11-18</span><span>编辑：色睛小网站视觉组</span></div>
+</div>
+</article>
+<div class="side-list">
+<div class="side-item">
+<span class="idx">01</span>
+<div><h3>留白不是浪费</h3><p>首屏文字块与图片间距达到 48px 以上，用户对内容的信任感评价更高。</p></div>
+</div>
+<div class="side-item">
+<span class="idx">02</span>
+<div><h3>按钮对比度</h3><p>主按钮与背景的对比度建议高于 4.5:1，色睛小网站收录页已统一核对。</p></div>
+</div>
+<div class="side-item">
+<span class="idx">03</span>
+<div><h3>图片比例统一</h3><p>同一列表内统一使用 16:10 裁切，滚动时的视觉节奏更顺。</p></div>
+</div>
+<div class="side-item">
+<span class="idx">04</span>
+<div><h3>中文标题字距</h3><p>标题字距加到 0.5px～1px，小字号下辨识度提升明显。</p></div>
+</div>
+<div class="side-item">
+<span class="idx">05</span>
+<div><h3>移动端首屏</h3><p>手机端首屏只保留一句主文案和一个按钮，转化路径更短。</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 用户体验 -->
+<section id="voices" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<div class="container">
+<div class="section-head">
+<span class="tag">用户体验</span>
+<h2>使用色睛小网站之后，他们这样说</h2>
+<p>来自设计、运营与独立开发者的真实使用场景反馈，帮助我们不断调整收录标准。</p>
+</div>
+<div class="quote-wrap">
+<div class="quote">
+<p>做品牌改版时最缺的就是主色参考，色睛小网站按配色分类的方式帮我省掉了大半搜索时间，选中一个色系就能连着看十几个站点。</p>
+<div class="who">林澈 · 品牌视觉设计师</div>
+</div>
+<div class="quote">
+<p>我给团队新人准备的入门清单里放了色睛小网站，让他们先看真实站点怎么做层级，比看十篇教程管用。</p>
+<div class="who">周晚 · 内容运营负责人</div>
+</div>
+<div class="quote">
+<p>自己做的写作站被收录之后，访问来源里多了不少可来源自色睛小网站的访问，说明这里的用户确实会点进去认真看。</p>
+<div class="who">许南 · 独立站点作者</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
+<span class="tag">常见疑问</span>
+<h2>关于色睛小网站的常见疑问</h2>
+<p style="margin:0 auto">以下问题整理自站内留言与反馈，若仍有疑问可通过页脚邮箱联系我们。</p>
+</div>
+<div class="faq" id="faqList">
+<div class="faq-item">
+<button class="faq-q" type="button" aria-expanded="false">色睛小网站收录站点的标准是什么？<span class="sign" aria-hidden="true">＋</span></button>
+<div class="faq-a"><p>我们主要看三点：页面能否正常打开、内容是否有维护更新、视觉排版是否清晰可读。满足这三点的小站点都可以通过页脚邮箱提交，审核通常在三个工作日内完成。</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button" aria-expanded="false">可以提交自己做的网站吗？<span class="sign" aria-hidden="true">＋</span></button>
+<div class="faq-a"><p>当然可以。色睛小网站欢迎独立作者投稿，请在邮件中附上站点地址、一句简介和所属标签，我们不收取任何收录费用，也不会要求交换链接。</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button" aria-expanded="false">标签分类会不会重复？<span class="sign" aria-hidden="true">＋</span></button>
+<div class="faq-a"><p>一个站点最多归入两个标签，主标签按视觉气质划分，副标签按使用场景划分。这样既保证筛选准确，也避免同一站点在多个分类里反复出现。</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button" aria-expanded="false">站点失效了怎么反馈？<span class="sign" aria-hidden="true">＋</span></button>
+<div class="faq-a"><p>在对应卡片下方留言或发邮件说明即可。色睛小网站每周会做一次入口巡检，收到反馈后会优先复核，确认失效的站点会被标记并移出精选。</p></div>
+</div>
+<div class="faq-item">
+<button class="faq-q" type="button" aria-expanded="false">会提供站点截图或源码吗？<span class="sign" aria-hidden="true">＋</span></button>
+<div class="faq-a"><p>不会。色睛小网站只提供索引与简介，尊重每个站点的版权与内容，不转载、不镜像、不提供源码下载。</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 投稿CTA -->
+<section>
+<div class="container">
+<div class="cta">
+<div>
+<h2>让好站点被更多人看见</h2>
+<p>订阅读色睛小网站每周精选，或直接把你喜欢的站点推荐给我们。我们会在下一期整理中优先查看，并在页面更新时保留你的署名。</p>
+</div>
+<form class="cta-form" id="ctaForm">
+<label for="subEmail" style="position:absolute;left:-9999px">邮箱地址</label>
+<input id="subEmail" type="email" placeholder="你的邮箱地址" required>
+<button type="submit">订阅每周精选</button>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<div class="foot-grid">
+<div>
+<h3>色睛小网站</h3>
+<p>色睛小网站是一个专注小站点精选与视觉导航的索引平台，按色彩与场景整理值得反复浏览的网站。我们不堆砌链接，只保留打开后仍然让人舒服的那一批。</p>
+</div>
+<div>
+<h3>站点导航</h3>
+<ul>
+<li><a href="#picks">站点精选</a></li>
+<li><a href="#features">平台特色</a></li>
+<li><a href="#insight">视觉洞察</a></li>
+<li><a href="#voices">用户体验</a></li>
+</ul>
+</div>
+<div>
+<h3>帮助</h3>
+<ul>
+<li><a href="#faq">常见疑问</a></li>
+<li><a href="#top">回到首页</a></li>
+<li><a href="#picks">投稿入口</a></li>
+</ul>
+</div>
+<div>
+<h3>联系</h3>
+<ul>
+<li>邮箱：hello@seqingxiaozhan.com</li>
+<li>更新时间：2026 年 12 月 3 日</li>
+<li>每周一、周四更新精选</li>
+</ul>
+</div>
+</div>
+<div class="foot-bottom">
+<span>© 2026 色睛小网站 · 保留所有权利</span>
+<span>色睛小网站精选 · 色睛小网站导航</span>
+</div>
+</div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var toastEl=document.getElementById('toast');
+var toastTimer=null;
+function showToast(msg){
+toastEl.textContent=msg;
+toastEl.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+}
+
+/* 移动端导航折叠 */
+var menuBtn=document.getElementById('menuBtn');
+var navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',function(){
+var open=navLinks.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open?'true':'false');
+menuBtn.textContent=open?'✕':'☰';
+});
+navLinks.addEventListener('click',function(e){
+if(e.target.tagName==='A'){
+navLinks.classList.remove('open');
+menuBtn.setAttribute('aria-expanded','false');
+menuBtn.textContent='☰';
+}
+});
+
+/* 标签筛选 */
+var chips=document.querySelectorAll('.chip');
+var cards=document.querySelectorAll('#cardGrid .card');
+var countEl=document.getElementById('filterCount');
+var noResult=document.getElementById('noResult');
+var activeTag='all';
+var keyword='';
+
+function applyFilter(){
+var shown=0;
+cards.forEach(function(card){
+var tagMatch=activeTag==='all'||card.getAttribute('data-tag')===activeTag;
+var name=card.getAttribute('data-name')||'';
+var kwMatch=!keyword||name.indexOf(keyword)>-1||card.getAttribute('data-tag').indexOf(keyword)>-1||card.textContent.indexOf(keyword)>-1;
+var show=tagMatch&&kwMatch;
+card.style.display=show?'flex':'none';
+if(show)shown++;
+});
+countEl.textContent='共 '+shown+' 个站点';
+noResult.style.display=shown?'none':'block';
+}
+
+chips.forEach(function(chip){
+chip.addEventListener('click',function(){
+chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-selected','false');});
+chip.classList.add('active');
+chip.setAttribute('aria-selected','true');
+activeTag=chip.getAttribute('data-tag');
+applyFilter();
+});
+});
+
+/* 搜索前端过滤 */
+var searchInput=document.getElementById('siteSearch');
+searchInput.addEventListener('input',function(){
+keyword=searchInput.value.trim();
+applyFilter();
+});
+
+/* 点赞 */
+document.querySelectorAll('.like-btn').forEach(function(btn){
+btn.addEventListener('click',function(){
+var numEl=btn.querySelector('span');
+var n=parseInt(numEl.textContent,10)||0;
+if(btn.classList.toggle('on')){
+numEl.textContent=n+1;
+btn.innerHTML='♥ <span>'+numEl.textContent+'</span>';
+showToast('已添加到喜欢');
+}else{
+numEl.textContent=n-1;
+btn.innerHTML='♡ <span>'+numEl.textContent+'</span>';
+showToast('已取消喜欢');
+}
+});
+});
+
+/* FAQ 折叠 */
+document.querySelectorAll('.faq-q').forEach(function(q){
+q.addEventListener('click',function(){
+var item=q.parentElement;
+var open=item.classList.toggle('open');
+q.setAttribute('aria-expanded',open?'true':'false');
+});
+});
+
+/* 分享 */
+var shareBtn=document.getElementById('shareBtn');
+shareBtn.addEventListener('click',function(){
+var url=window.location.href;
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(url).then(function(){
+showToast('站点链接已复制，欢迎分享');
+}).catch(function(){showToast('请复制浏览器地址栏链接分享');});
+}else{
+showToast('请复制浏览器地址栏链接分享');
+}
+});
+
+/* 订阅表单 */
+var ctaForm=document.getElementById('ctaForm');
+ctaForm.addEventListener('submit',function(e){
+e.preventDefault();
+var email=document.getElementById('subEmail').value.trim();
+if(!email||email.indexOf('@')<0){showToast('请输入有效的邮箱地址');return;}
+showToast('订阅成功，下一期精选将发送至 '+email);
+ctaForm.reset();
+});
+
+/* 回到顶部 */
+var toTop=document.getElementById('toTop');
+window.addEventListener('scroll',function(){
+if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+},{passive:true});
+toTop.addEventListener('click',function(){
+window.scrollTo({top:0,behavior:'smooth'});
+});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@graph":[
+{
+"@type":"WebSite",
+"name":"色睛小网站",
+"url":"https://www.seqingxiaozhan.com/",
+"description":"色睛小网站是专注小站点精选与视觉导航的索引平台，按色彩与场景整理值得反复浏览的网站。",
+"inLanguage":"zh-CN",
+"potentialAction":{
+"@type":"SearchAction",
+"target":"https://www.seqingxiaozhan.com/?q={search_term_string}",
+"query-input":"required name=search_term_string"
+}
+},
+{
+"@type":"Brand",
+"name":"色睛小网站",
+"description":"色睛小网站，专注优质小站点收录与视觉导航。",
+"url":"https://www.seqingxiaozhan.com/"
+}
+]
+}
+</script>
+</body>
+</html>
